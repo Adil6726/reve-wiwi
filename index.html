@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Rêve pour Toi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ETAPE 1 : Love Room -->
+    <div id="step1" class="screen love-room">
+        <h1 class="neon-text">Tu voulais que je t'invite dans mon rêve ? 😈</h1>
+        <img src="image_love_room.jpg" alt="Ambiance sexy" class="center-img">
+        <p class="large-text">Je t'en prie. Entre, maintenant. 🌹</p>
+        <button class="btn-beautiful" onclick="nextStep(2)">Oui bien sûr, j'arrive mtn mon bébé d'amour ❤️</button>
+    </div>
+
+    <!-- ETAPE 2 : Shanghai Féerique -->
+    <div id="step2" class="screen fairy-world hidden">
+        <img src="image_licorne.jpg" class="side-img top-left">
+        <img src="image_bubble_tea.jpg" class="side-img mid-right">
+        
+        <div class="mega-emojis content-front" style="margin-top: 20px;">🦄 🧚‍♀️ ✨ 🌈 🦄 🧚‍♀️</div>
+        
+        <p class="reduced-text content-front">J'espère que ça te plaît, t'es pas trop déçue ? Bienvenue dans mon rêve ! 🌸</p>
+        
+        <img src="image_shanghai_ville.jpg" class="center-img content-front" style="margin: 5px 0;">
+        
+        <p class="reduced-text content-front" style="margin-bottom: 5px;">On est à Shanghai ! 🇨🇳 Une fée vient de nous déposer au sommet de la Tour Oriental Pearl. Y'a même une licorne volante qui nous attend juste là, avec deux bubble teas pour nous... 🧋</p>
+        
+        <h2 class="huge-text content-front" style="margin-bottom: 0px; margin-top: 5px;">Il est cool mon rêve, non ? 😎</h2>
+        
+        <div class="button-container content-front" style="height: auto; margin-top: 10px;">
+            <button class="btn-beautiful" onclick="nextStep(3)">Oui 😍</button>
+            <button id="btn-non" class="btn-beautiful">Non 😒</button>
+        </div>
+    </div>
+
+    <!-- ETAPE 3 : La Blague -->
+    <div id="step3" class="screen fairy-world hidden">
+        <div class="falling-bg">
+            <span style="left: 10%; animation-duration: 8s;">🦄</span>
+            <span style="left: 25%; animation-duration: 12s;">🧚‍♀️</span>
+            <span style="left: 45%; animation-duration: 9s;">🦄</span>
+            <span style="left: 65%; animation-duration: 14s;">🧚‍♀️</span>
+            <span style="left: 85%; animation-duration: 10s;">🦄</span>
+        </div>
+
+        <img src="image_blague_gauche.jpg" class="side-img center-left" style="max-width: 450px; max-height: 450px;">
+        <img src="image_blague_droite.jpg" class="side-img center-right" style="max-width: 450px; max-height: 450px;">
+
+        <h2 class="huge-text content-front">Choisis ta blague préférée :</h2>
+        
+        <div class="answers-grid content-front">
+            <button class="btn-beautiful" onclick="yassirJoke()">C'est quoi le num de Yassir ? 📱</button>
+            <button class="btn-beautiful" onclick="correctJoke()">C’est quoi tes fleurs préférées ? 💐</button>
+            <button class="btn-beautiful" onclick="wrongJoke()">Pilé pilé 🔨</button>
+            <button class="btn-beautiful" onclick="wrongJoke()">Ahlele ahlelas 🤦‍♂️</button>
+        </div>
+        
+        <img src="image_blague_milieu.jpg" class="center-img content-front" style="margin-top: 20px;">
+    </div>
+
+    <!-- ETAPE 4 : Le Code -->
+    <div id="step4" class="screen fairy-world hidden">
+        <div class="falling-bg">
+            <span style="left: 15%; animation-duration: 11s;">🧚‍♀️</span>
+            <span style="left: 35%; animation-duration: 8s;">🦄</span>
+            <span style="left: 55%; animation-duration: 13s;">🧚‍♀️</span>
+            <span style="left: 75%; animation-duration: 9s;">🦄</span>
+            <span style="left: 95%; animation-duration: 12s;">🧚‍♀️</span>
+        </div>
+
+        <div class="top-emojis content-front" style="margin-top: 30px;">✨ 🧚‍♀️ ✨ 🦄 ✨</div>
+        
+        <!-- LES 4 IMAGES DANS LES COINS (Taille normale) -->
+        <img src="image_code_gauche.jpg" class="side-img corner-img top-left-corner">
+        <img src="image_code_haut_droite.jpg" class="side-img corner-img top-right-corner">
+        <img src="image_code_bas_gauche.jpg" class="side-img corner-img bottom-left-corner">
+        <img src="image_code_droite.jpg" class="side-img corner-img bottom-right-corner">
+
+        <h2 class="huge-text content-front">Dernière étape avant la suite 🔐</h2>
+        <p class="reduced-text content-front">C’est quoi le code secret de notre histoire ? 💖</p>
+        
+        <input type="text" id="secret-code" placeholder="JJMMAAAA" class="input-glow content-front">
+        <button class="btn-beautiful content-front" onclick="checkCode()">Valider 🔓</button>
+        
+        <p id="error-msg" style="color: #ff3333; font-weight: bold; font-size: 24px; display: none; background: white; padding: 10px; border-radius: 10px; margin-top: 15px;" class="content-front">
+            C'est pas pro là, tu veux qu'on se batte peut-être ? 🥊
+        </p>
+    </div>
+
+    <!-- ETAPE 5 : Le Trésor -->
+    <div id="step5" class="screen fairy-world hidden">
+        <h2 class="huge-text content-front">🎉 Félicitations, t'as gagné une Honda S2000 en Lego ! 🎉</h2>
+        
+        <div class="images-container content-front">
+            <p class="side-love-text">AAAAHHH trop magnifique wijdene, j'ai des papillons dans le ventre rien qu'en te regardant,</p>
+            <img src="photo_de_nous.jpg" alt="Nous deux" class="photo-couple">
+            <img src="image_honda_lego.jpg" alt="Honda Lego" class="photo-couple">
+        </div>
+        
+        <br>
+        <button class="btn-beautiful giant-btn content-front" onclick="nextStep(6)">Se réveiller ⏰</button>
+    </div>
+
+    <!-- ETAPE 6 : Le Réveil -->
+    <div id="step6" class="screen final-animation hidden">
+        <div class="sky">
+            <div class="cloud cloud1">☁️</div>
+            <div class="cloud cloud2">☁️</div>
+            <div class="cloud cloud3">☁️</div>
+            <div class="entity fairy1">🧚‍♀️</div>
+            <div class="entity unicorn1">🦄</div>
+            <div class="entity fairy2">🧚‍♀️</div>
+            <div class="entity unicorn2">🦄✨</div>
+            <div class="entity sparkles1">✨💖</div>
+            <div class="entity sparkles2">🌟✨</div>
+        </div>
+        <h1 class="wake-up-text">T'as kiffé le rêve ? ✨</h1>
+        <p class="wake-up-subtext">(oui wijdene tous mes reves tournent autour de toi, t'es le centre de mon monde)</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

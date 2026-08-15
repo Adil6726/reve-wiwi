@@ -1,0 +1,263 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    background-color: #000;
+}
+
+.screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+    transition: opacity 1s ease-in-out;
+    position: relative; 
+}
+
+.hidden {
+    display: none !important;
+}
+
+.content-front {
+    position: relative;
+    z-index: 10;
+}
+
+/* --- ANIMATION DE PLUIE (Fées & Licornes) --- */
+.falling-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; 
+    z-index: 2;
+    overflow: hidden;
+}
+.falling-bg span {
+    position: absolute;
+    top: -10vh;
+    font-size: 50px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(20deg); }
+}
+
+/* --- TEXTES --- */
+.large-text {
+    font-size: 26px;
+    line-height: 1.5;
+    margin: 15px 0;
+    max-width: 900px;
+    text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
+}
+.reduced-text {
+    font-size: 22px; 
+    line-height: 1.4;
+    margin: 10px 0;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px;
+    border-radius: 10px;
+}
+.huge-text {
+    font-size: 38px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(255,255,255,0.8);
+}
+.side-love-text {
+    width: 280px;
+    font-size: 28px;
+    color: #e6004c;
+    font-weight: bold;
+    text-align: right;
+    align-self: center;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9);
+    margin-right: 15px;
+    font-style: italic;
+}
+
+/* --- EMOJIS EN HAUT --- */
+.mega-emojis {
+    font-size: 60px;
+    margin-bottom: 5px;
+}
+.top-emojis {
+    font-size: 60px; 
+    margin-bottom: 10px;
+}
+
+/* --- AMBIANCES --- */
+.love-room {
+    background: radial-gradient(circle, #4a0000 0%, #1a0000 100%);
+    color: #ffb3b3;
+}
+.neon-text {
+    color: #ff4d4d;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000;
+}
+.fairy-world {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    color: #333;
+}
+
+/* --- BOUTONS --- */
+.btn-beautiful {
+    background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+    color: white;
+    border: 3px solid white;
+    padding: 18px 30px;
+    margin: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(255, 117, 140, 0.4);
+    transition: all 0.3s ease;
+}
+.btn-beautiful:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+.giant-btn {
+    font-size: 30px;
+    padding: 25px 60px;
+}
+.button-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+}
+#btn-non { position: relative; }
+.answers-grid {
+    display: flex; flex-direction: column; gap: 15px;
+}
+
+/* --- IMAGES CENTRALES FIXES --- */
+.center-img {
+    max-width: 450px; 
+    max-height: 350px;
+    border-radius: 20px;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin: 15px 0;
+    object-fit: cover;
+}
+.images-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px; 
+    margin: 30px 0;
+}
+.photo-couple {
+    width: 400px; 
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 6px solid #fff;
+    box-shadow: 0 15px 30px rgba(255, 117, 140, 0.5);
+}
+.input-glow {
+    padding: 20px;
+    font-size: 26px;
+    border-radius: 15px;
+    border: 3px solid #ff758c;
+    text-align: center;
+    outline: none;
+    box-shadow: 0 0 15px rgba(255, 117, 140, 0.3);
+    margin-bottom: 25px;
+    width: 300px;
+}
+
+/* --- IMAGES SUR LES COTES --- */
+.side-img {
+    position: absolute;
+    max-width: 350px; 
+    max-height: 350px; 
+    border-radius: 20px;
+    border: 4px solid white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    object-fit: cover;
+    z-index: 1; 
+    pointer-events: none;
+}
+.top-left { top: 5%; left: 3%; }
+.mid-right { top: 20%; right: 3%; } 
+.center-left { top: 25%; left: 2%; }
+.center-right { top: 25%; right: 2%; }
+
+/* --- LES 4 IMAGES DU CODE --- */
+.corner-img {
+    max-width: 480px !important; /* On remet les 2 autres à la taille d'avant */
+    max-height: 480px !important;
+}
+.top-left-corner { top: 2%; left: 2%; }
+.bottom-right-corner { bottom: 2%; right: 2%; }
+
+/* Les deux images géantes (950px) */
+.top-right-corner { 
+    top: 2%; 
+    right: 2%; 
+    max-width: 950px !important; 
+    max-height: 950px !important; 
+}
+.bottom-left-corner { 
+    bottom: 2%; 
+    left: 2%; 
+    max-width: 950px !important; 
+    max-height: 950px !important; 
+}
+
+/* --- L'ANIMATION FINALE DU REVEIL --- */
+.final-animation {
+    background: linear-gradient(to top, #a18cd1 0%, #fbc2eb 100%);
+    position: relative;
+    overflow: hidden;
+}
+.sky { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.wake-up-text {
+    position: relative; font-size: 80px; color: white;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.4); z-index: 100;
+}
+.wake-up-subtext {
+    position: relative;
+    font-size: 24px;
+    color: white;
+    font-style: italic;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    z-index: 100;
+    margin-top: -10px;
+}
+.cloud, .entity { position: absolute; font-size: 60px; pointer-events: none; }
+.cloud1 { top: 10%; left: -20%; animation: flyRight 15s linear infinite; font-size: 100px;}
+.cloud2 { top: 40%; left: -20%; animation: flyRight 22s linear infinite 5s; font-size: 120px;}
+.cloud3 { top: 70%; left: -20%; animation: flyRight 18s linear infinite 2s; font-size: 90px;}
+.fairy1 { top: 20%; animation: zigZagFly 8s ease-in-out infinite; }
+.fairy2 { top: 60%; animation: zigZagFly 12s ease-in-out infinite reverse; }
+.unicorn1 { bottom: 20%; animation: flyRight 10s linear infinite; }
+.unicorn2 { top: 15%; animation: flyLeft 12s linear infinite; font-size: 80px;}
+.sparkles1 { top: 50%; animation: flyUp 7s linear infinite; }
+.sparkles2 { left: 50%; animation: flyUp 9s linear infinite 3s; }
+
+@keyframes flyRight { from { transform: translateX(-20vw); } to { transform: translateX(120vw); } }
+@keyframes flyLeft { from { transform: translateX(120vw) scaleX(-1); } to { transform: translateX(-20vw) scaleX(-1); } }
+@keyframes zigZagFly {
+    0% { transform: translate(-10vw, 0px); }
+    25% { transform: translate(25vw, -60px); }
+    50% { transform: translate(50vw, 60px); }
+    75% { transform: translate(75vw, -40px); }
+    100% { transform: translate(120vw, 0px); }
+}
+@keyframes flyUp {
+    from { transform: translateY(120vh); opacity: 0; }
+    50% { opacity: 1; }
+    to { transform: translateY(-20vh); opacity: 0; }
+}
